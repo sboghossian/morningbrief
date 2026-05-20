@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>morningbrief — design your own AI morning brief</title>
+  <meta name="description" content="Answer a few questions. Get a copy-paste prompt that turns Claude, ChatGPT, or Gemini into a morning brief built only for you. Free. No signup. No backend.">
+  <meta property="og:title" content="morningbrief — design your own AI morning brief">
+  <meta property="og:description" content="Answer a few questions, get a prompt that turns any AI into your personal morning brief. Free, no signup.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌅</text></svg>">
+</head>
+<body>
+
+  <!-- ───────────────────── LANDING ───────────────────── -->
+  <main id="landing">
+    <nav class="nav">
+      <a class="brand" href="#"><span class="brand-sun">🌅</span> morningbrief</a>
+      <button class="btn small primary" data-start>Build mine — free</button>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">free · no signup · works with any AI</p>
+      <h1>Design the morning brief<br>that was built for <em>you</em>.</h1>
+      <p class="lede">Answer a series of questions about your day — news, markets, weather, calendar, health, tone, length, everything. Out comes a prompt you paste into Claude, ChatGPT, or Gemini. Now it greets you every morning with a brief made only for you.</p>
+      <div class="hero-cta">
+        <button class="btn large primary" data-start>Build my brief →</button>
+        <span class="cta-note">~2 minutes · everything pre-filled · nothing leaves your browser</span>
+      </div>
+
+      <div class="hero-card" aria-hidden="true">
+        <div class="brief-card">
+          <div class="brief-top">🌅 Good morning, Stephane — Tuesday, May 20</div>
+          <div class="brief-line"><b>Today's one thing:</b> ship the v1 landing.</div>
+          <div class="brief-sec">📰 <b>3 must-knows</b> · AI · startups</div>
+          <div class="brief-sub">— New model drops, and why it matters for you…</div>
+          <div class="brief-sec">📈 BTC 64k ▲1.2% · S&P flat</div>
+          <div class="brief-sec">🌤️ Paris 18° · light rain at 4pm — take a jacket</div>
+          <div class="brief-sec">🗓️ 3 meetings · deep-work block 9–11</div>
+          <div class="brief-q">✦ What's the one call that moves your week?</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- with vs without -->
+    <section class="band">
+      <h2 class="band-title">Mornings, two ways</h2>
+      <div class="compare">
+        <div class="compare-card bad">
+          <h3>Without</h3>
+          <ul>
+            <li>17 tabs, 3 news apps, an inbox you're scared of</li>
+            <li>Doom-scroll first, decide nothing</li>
+            <li>Same generic feed everyone else gets</li>
+            <li>20 minutes gone before your first real thought</li>
+          </ul>
+        </div>
+        <div class="compare-card good">
+          <h3>With your brief</h3>
+          <ul>
+            <li>One screen, your topics, your tone, your length</li>
+            <li>The single most important thing, up top</li>
+            <li>Markets and weather you actually track</li>
+            <li>A question that points you at the day</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- how it works -->
+    <section class="band alt">
+      <h2 class="band-title">How it works</h2>
+      <div class="steps">
+        <div class="step"><span class="step-n">1</span><h3>Answer</h3><p>Walk 10 short sections — about you, format, news, markets, weather, calendar, inbox, health, inspiration, finishing touches. Every question is pre-filled, so you can accept a default in one tap or make it exactly yours.</p></div>
+        <div class="step"><span class="step-n">2</span><h3>Generate</h3><p>We assemble your answers into one clean, copy-paste prompt — tuned to your sections, your tone, your timezone.</p></div>
+        <div class="step"><span class="step-n">3</span><h3>Paste &amp; run</h3><p>Drop it into Claude, ChatGPT, or Gemini. Save it as a project or custom assistant, and you've got a brief that shows up every morning.</p></div>
+      </div>
+      <div class="mid-cta"><button class="btn large primary" data-start>Start building →</button></div>
+    </section>
+
+    <!-- honest note -->
+    <section class="band">
+      <div class="honest">
+        <h3>The honest version</h3>
+        <p>This isn't an app that sends you emails. It's a <b>prompt generator</b>. The output is text you own and paste anywhere — that's the whole point: it works with whatever AI you already pay for, costs nothing, and stores nothing. For live data (news, markets, your calendar), your AI uses its own tools, or you paste it in. The prompt is written to never make up fake headlines or prices.</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>🌅 morningbrief</span>
+      <span>free &amp; open source · <a href="https://github.com/sboghossian/morningbrief">github</a></span>
+    </footer>
+  </main>
+
+  <!-- ───────────────────── FLOW (rendered by JS) ───────────────────── -->
+  <main id="flow" class="hidden"></main>
+
+  <!-- ───────────────────── LOADING ───────────────────── -->
+  <main id="loading" class="hidden">
+    <div class="loading-wrap">
+      <div class="sun-spinner">🌅</div>
+      <p id="loading-msg" class="loading-msg">Reading your answers…</p>
+    </div>
+  </main>
+
+  <!-- ───────────────────── RESULT ───────────────────── -->
+  <main id="result" class="hidden">
+    <div class="result-wrap">
+      <p class="eyebrow center">✓ your brief prompt is ready</p>
+      <h2 class="result-h">Copy this. Paste it into your AI.</h2>
+      <p id="result-sub" class="result-sub"></p>
+
+      <div class="prompt-shell">
+        <textarea id="prompt-box" class="prompt-box" readonly spellcheck="false"></textarea>
+        <button id="copy-btn" class="btn primary copy">Copy prompt</button>
+      </div>
+
+      <div class="tips">
+        <h3>Next step</h3>
+        <p id="paste-tips"></p>
+      </div>
+
+      <div class="result-nav">
+        <button id="tweak-btn" class="btn ghost">← Tweak my answers</button>
+        <button id="restart-btn" class="btn ghost">Start over</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
